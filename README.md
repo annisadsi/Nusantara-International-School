@@ -1,10 +1,10 @@
 # Nusantara International Primary School: Portal Sekolah
 
-Prototipe aplikasi web untuk sekolah dasar dengan tiga peran (admin, guru, wali murid): absensi dan rekap kehadiran, pembayaran SPP, jadwal pelajaran, dan kalender pendidikan. Dibuat sebagai tugas mata kuliah **[isi nama mata kuliah]** dengan bantuan AI.
+Prototipe aplikasi web untuk sekolah dasar dengan tiga peran (admin, guru, wali murid): absensi dan rekap kehadiran, pembayaran SPP, jadwal pelajaran, dan kalender pendidikan. Dibuat sebagai tugas mata kuliah **[Aplikasi Manajemen Komputer]** dengan bantuan AI.
 
-- **Pengembang:** [isi nama] ([isi NIM])
-- **Dosen pengampu:** [isi nama dosen]
-- **Demo online:** [isi alamat GitHub Pages, contoh: https://namaakun.github.io/nama-repository/]
+- **Pengembang:** [Annisa Desanti] ([2530109050])
+- **Dosen pengampu:** [Kukuh Rohman Hidayat]
+- **Demo online:** [ https://annisadsi.github.io/Nusantara-International-School/]
 
 > Nama sekolah, nama guru, nama siswa, dan semua data dalam aplikasi adalah **data fiktif** untuk keperluan tugas. Tidak ada data pribadi.
 
