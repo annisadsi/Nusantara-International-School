@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nusantara International Primary School</title>
+<meta name="claude:search" content="Aplikasi web sekolah dasar dengan tiga peran: admin, guru, dan wali murid. Berisi absensi dan rekap kehadiran, pembayaran SPP, jadwal pelajaran, dan kalender pendidikan. Tampilan bersih berwarna hijau toska, mirip portal sekolah atau sistem informasi akademik. Memakai data contoh.">
+<style>
+:root{--bg:#f4f7f6;--card:#fff;--ink:#17302b;--mut:#5d7a73;--line:#dbe5e2;--pri:#0f766e;--pri-ink:#fff;--soft:#e3f2ef;--ok:#15803d;--okbg:#dcf3e3;--warn:#a16207;--warnbg:#fdf0c9;--bad:#b91c1c;--badbg:#fbe0e0;--info:#1d4ed8;--infobg:#dfe9fd}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1b19;--card:#172a27;--ink:#e6f1ee;--mut:#98b5ae;--line:#294540;--pri:#2dd4bf;--pri-ink:#06211d;--soft:#1d3a35;--ok:#6ee7a0;--okbg:#17402a;--warn:#f5d46b;--warnbg:#463a14;--bad:#fca5a5;--badbg:#4a1d1d;--info:#9ec0ff;--infobg:#1c2e54}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--pri);color:var(--pri-ink);padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:16px;margin:0;flex:1;min-width:200px;line-height:1.25}
+.top small{display:block;font-weight:400;opacity:.85;font-size:12px}
+.top .who{font-size:13px}
+.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--pri)}
+.btn.pri{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.btn.sm{padding:3px 9px;font-size:13px}
+.btn.danger{color:var(--bad)}
+.top .btn{background:transparent;color:var(--pri-ink);border-color:rgba(255,255,255,.5)}
+.banner{background:var(--warnbg);color:var(--warn);padding:7px 16px;font-size:13px}
+nav{display:flex;gap:4px;padding:8px 12px;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--line)}
+nav button{font:inherit;border:0;background:none;color:var(--mut);padding:8px 14px;border-radius:8px;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--soft);color:var(--pri);font-weight:600}
+main{max-width:1000px;margin:0 auto;padding:16px}
+h2{font-size:19px;margin:4px 0 12px}
+h3{font-size:15px;margin:18px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.stat b{display:block;font-size:24px}
+.stat span{color:var(--mut);font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:12px}
+label.f{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:3px}
+input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-width:0}
+input:focus,select:focus,.btn:focus-visible,nav button:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:12px;color:var(--mut);font-weight:600}
+td.c,th.c{text-align:center}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600}
+.t-ok{background:var(--okbg);color:var(--ok)}.t-warn{background:var(--warnbg);color:var(--warn)}.t-bad{background:var(--badbg);color:var(--bad)}.t-info{background:var(--infobg);color:var(--info)}.t-mut{background:var(--soft);color:var(--mut)}
+.seg{display:inline-flex;gap:4px}
+.seg button{font:inherit;width:34px;height:32px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer}
+.seg button.on.H{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.seg button.on.S{background:var(--warnbg);color:var(--warn);border-color:var(--warn)}
+.seg button.on.I{background:var(--infobg);color:var(--info);border-color:var(--info)}
+.seg button.on.A{background:var(--badbg);color:var(--bad);border-color:var(--bad)}
+.cell{width:34px;height:30px;border-radius:7px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--mut)}
+.cell.paid{background:var(--okbg);color:var(--ok);border-color:var(--ok);font-weight:700}
+.cell.due{border-color:var(--bad);color:var(--bad)}
+.cell:disabled{cursor:default;opacity:.6}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{font:inherit;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button.on{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.login{max-width:420px;margin:28px auto}
+.login form{display:flex;flex-direction:column;gap:10px}
+.err{color:var(--bad);font-size:13px;min-height:18px}
+.hint{color:var(--mut);font-size:13px}
+.ev{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);align-items:center}
+.ev .d{min-width:130px;font-weight:600}
+.ev .t{flex:1}
+.sched input{width:100%;min-width:110px}
+.m{margin:0 0 6px;color:var(--mut);font-size:13px}
+</style>
+<div id="app"></div>
+<script>
+"use strict";
+const DAYS=["Senin","Selasa","Rabu","Kamis","Jumat"];
+const PERIODS=["07:30–08:10","08:10–08:50","08:50–09:30","09:50–10:30","10:30–11:10","11:10–11:50"];
+const STAT={H:"Hadir",S:"Sakit",I:"Izin",A:"Alpa"};
+const MN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const MS=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+const EVT={Libur:"t-bad",Ujian:"t-warn",Kegiatan:"t-ok",Rapat:"t-info"};
+const MONTHS=["2026-07","2026-08","2026-09","2026-10","2026-11","2026-12","2027-01","2027-02","2027-03","2027-04","2027-05","2027-06"];
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const TODAY=ymd(new Date());
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtD=s=>{const [y,m,d]=s.split("-");return +d+" "+MS[+m-1]+" "+y};
+const fmtM=k=>MN[+k.slice(5)-1]+" "+k.slice(0,4);
+const rp=n=>"Rp "+Number(n||0).toLocaleString("id-ID");
+const norm=s=>String(s||"").toLowerCase().replace(/\s+/g," ").trim();
+const isWeekday=s=>{const d=new Date(s+"T00:00:00").getDay();return d>0&&d<6};
+
+
+let S={classes:[],students:[],att:{},spp:{},sched:{},events:[],me:null,fee:{},teachers:[]};
+let CLASSES=[];
+let token=null;try{token=sessionStorage.getItem("nips_tok")}catch(e){}
+function dropSession(){sess=null;token=null;try{sessionStorage.removeItem("nips_tok")}catch(e){}}
+async function api(p,body){
+  const r=await fetch("/api/"+p,{method:body===undefined?"GET":"POST",headers:Object.assign({"Content-Type":"application/json"},token?{Authorization:"Bearer "+token}:{}),body:body===undefined?undefined:JSON.stringify(body)});
+  let j={};try{j=await r.json()}catch(e){}
+  if(r.status===401&&p!=="login"){dropSession();render()}
+  if(!r.ok)throw new Error(j.error||"Terjadi kesalahan.");
+  return j;
+}
+async function refresh(){
+  const d=await api("data");
+  d.fee=Object.fromEntries(d.classes.map(c=>[c.name,c.fee||0]));
+  S=d;CLASSES=d.classes.map(c=>c.name);
+  sess={role:d.me.role,id:d.me.id};
+}
+let sess=null;
+const ui={flash:"",loginRole:"wali",err:"",view:"home",attCls:"",attDate:TODAY,attMode:"input",draft:null,draftKey:"",recapMonth:TODAY.slice(0,7),sppCls:"",schCls:"",confirmReset:false,msg:""};
+
+const child=()=>S.students.find(s=>s.id===sess.id);
+const teacher=()=>S.me;
+function myClasses(){return sess.role==="admin"?CLASSES:sess.role==="guru"?CLASSES:[child().cls]}
+function navFor(){
+  if(sess.role==="admin")return [["home","Beranda"],["att","Absensi"],["spp","SPP"],["sch","Jadwal"],["cal","Kalender"],["stu","Siswa"],["tea","Guru"]];
+  if(sess.role==="guru")return [["home","Beranda"],["att","Absensi"],["sch","Jadwal"],["cal","Kalender"]];
+  return [["home","Anak Saya"],["att","Absensi"],["spp","SPP"],["sch","Jadwal"],["cal","Kalender"]];
+}
+function monthStats(sid,cls,mk){
+  const o={H:0,S:0,I:0,A:0,total:0};
+  Object.keys(S.att).forEach(k=>{const [d,c]=k.split("|");if(c===cls&&d.startsWith(mk)){const v=S.att[k][sid];if(v){o[v]++;o.total++}}});
+  return o;
+}
+const pct=o=>o.total?Math.round(o.H/o.total*100)+"%":"–";
+function arrears(sid){
+  const s=S.students.find(x=>x.id===sid);const due=MONTHS.filter(m=>m<=TODAY.slice(0,7));
+  return due.filter(m=>!(S.spp[sid]||{})[m]).length*(S.fee[s.cls]||0);
+}
+function arrearMonths(sid){return MONTHS.filter(m=>m<=TODAY.slice(0,7)&&!(S.spp[sid]||{})[m]).length}
+function upcoming(n){return S.events.filter(e=>(e.end||e.date)>=TODAY).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,n)}
+const evRange=e=>e.end&&e.end!==e.date?fmtD(e.date)+" – "+fmtD(e.end):fmtD(e.date);
+const clsOpts=(list,sel)=>list.map(c=>`<option value="${c}"${c===sel?" selected":""}>Kelas ${c}</option>`).join("");
+
+/* ---------- views ---------- */
+function vLogin(){
+  const r=ui.loginRole;
+  const tabs=[["wali","Wali Murid"],["guru","Guru"],["admin","Admin"]].map(([k,l])=>`<button type="button" data-act="lrole" data-v="${k}" class="${r===k?"on":""}">${l}</button>`).join("");
+  let f;
+  if(r==="wali")f=`<label class="f">Nama lengkap anak<input name="name" autocomplete="off" required></label>
+    <label class="f">Kelas<select name="cls">${clsOpts(CLASSES,"")}</select></label>
+    <p class="hint">Cukup nama lengkap dan kelas anak, tanpa password. Anda hanya akan melihat data anak yang namanya diketik.</p>`;
+  else f=`<label class="f">Username<input name="user" autocomplete="username" required></label>
+    <label class="f">Password<input name="pass" type="password" autocomplete="current-password" required></label>
+    `;
+  return `<div class="login card"><h2>Masuk</h2><div class="tabs">${tabs}</div>
+  <form data-form="login">${f}<div class="err">${esc(ui.err)}</div><button class="btn pri" type="submit">Masuk</button></form></div>`;
+}
+
+function vHome(){
+  if(sess.role==="wali"){
+    const c=child(),mk=TODAY.slice(0,7),st=monthStats(c.id,c.cls,mk),ar=arrears(c.id),am=arrearMonths(c.id),ev=upcoming(3);
+    return `<h2>${esc(c.name)}</h2><p class="m">Kelas ${c.cls} · Tahun ajaran 2026/2027</p>
+    <div class="grid"><div class="card stat"><b>${pct(st)}</b><span>Kehadiran ${fmtM(mk)}</span></div>
+    <div class="card stat"><b>${ar?rp(ar):"Lunas"}</b><span>${ar?"Tunggakan SPP ("+am+" bulan)":"SPP sampai bulan ini"}</span></div></div>
+    <div class="card"><h3 style="margin-top:0">Agenda terdekat</h3>${evList(ev,false)||'<p class="hint">Belum ada agenda.</p>'}</div>`;
+  }
+  const ev=upcoming(4);
+  if(sess.role==="guru"){
+    const t=teacher();
+    const rows=CLASSES.map(c=>{const done=!!S.att[TODAY+"|"+c];return `<tr><td>Kelas ${c}</td><td>${S.students.filter(s=>s.cls===c).length} siswa</td><td>${!isWeekday(TODAY)?'<span class="tag t-mut">Akhir pekan</span>':done?'<span class="tag t-ok">Sudah diisi</span>':'<span class="tag t-warn">Belum diisi</span>'}</td></tr>`}).join("");
+    return `<h2>Halo, ${esc(t.name)}</h2><div class="card"><h3 style="margin-top:0">Absensi hari ini (${fmtD(TODAY)})</h3><div class="tw"><table><tbody>${rows}</tbody></table></div></div>
+    <div class="card"><h3 style="margin-top:0">Agenda terdekat</h3>${evList(ev,false)}</div>`;
+  }
+  const tot=S.students.length,mk=TODAY.slice(0,7);
+  let h=0,all=0;S.students.forEach(s=>{const o=monthStats(s.id,s.cls,mk);h+=o.H;all+=o.total});
+  const arr=S.students.reduce((a,s)=>a+arrears(s.id),0),narr=S.students.filter(s=>arrears(s.id)>0).length;
+  return `<h2>Beranda Admin</h2><div class="grid">
+  <div class="card stat"><b>${tot}</b><span>Siswa di ${CLASSES.length} kelas</span></div>
+  <div class="card stat"><b>${all?Math.round(h/all*100)+"%":"–"}</b><span>Kehadiran ${fmtM(mk)}</span></div>
+  <div class="card stat"><b>${rp(arr)}</b><span>Total tunggakan SPP (${narr} siswa)</span></div></div>
+  <div class="card"><h3 style="margin-top:0">Agenda terdekat</h3>${evList(ev,false)||'<p class="hint">Belum ada agenda.</p>'}</div>`;
+}
+
+function vAtt(){
+  const cls=myClasses();
+  if(sess.role==="wali")return vAttParent();
+  if(!cls.includes(ui.attCls))ui.attCls=cls[0];
+  const tabs=`<div class="tabs"><button data-act="amode" data-v="input" class="${ui.attMode==="input"?"on":""}">Isi absensi</button><button data-act="amode" data-v="rekap" class="${ui.attMode==="rekap"?"on":""}">Rekap</button></div>`;
+  const sel=`<label class="f">Kelas<select data-ch="attCls">${clsOpts(cls,ui.attCls)}</select></label>`;
+  const studs=S.students.filter(s=>s.cls===ui.attCls);
+  if(ui.attMode==="rekap"){
+    const rows=studs.map(s=>{const o=monthStats(s.id,s.cls,ui.recapMonth);return `<tr><td>${esc(s.name)}</td><td class="c">${o.H}</td><td class="c">${o.S}</td><td class="c">${o.I}</td><td class="c">${o.A}</td><td class="c"><b>${pct(o)}</b></td></tr>`}).join("");
+    return `<h2>Absensi</h2>${tabs}<div class="row">${sel}<label class="f">Bulan<input type="month" value="${ui.recapMonth}" data-ch="recapMonth"></label></div>
+    <div class="card tw"><table><thead><tr><th>Nama</th><th class="c">Hadir</th><th class="c">Sakit</th><th class="c">Izin</th><th class="c">Alpa</th><th class="c">% Hadir</th></tr></thead><tbody>${rows||'<tr><td colspan="6">Belum ada siswa.</td></tr>'}</tbody></table></div>`;
+  }
+  const key=ui.attDate+"|"+ui.attCls;
+  if(ui.draftKey!==key){ui.draft=Object.assign({},S.att[key]||{});studs.forEach(s=>{if(!ui.draft[s.id])ui.draft[s.id]="H"});ui.draftKey=key}
+  const rows=studs.map(s=>`<tr><td>${esc(s.name)}</td><td><div class="seg">${Object.keys(STAT).map(k=>`<button class="${k} ${ui.draft[s.id]===k?"on":""}" title="${STAT[k]}" aria-pressed="${ui.draft[s.id]===k}" data-act="mark" data-s="${s.id}" data-v="${k}">${k}</button>`).join("")}</div></td></tr>`).join("");
+  const wk=isWeekday(ui.attDate)?"":'<p class="err">Tanggal ini akhir pekan. Pastikan memang ada kegiatan sekolah.</p>';
+  return `<h2>Absensi</h2>${tabs}<div class="row">${sel}<label class="f">Tanggal<input type="date" value="${ui.attDate}" max="${TODAY}" data-ch="attDate"></label>
+  <button class="btn" data-act="allH">Semua hadir</button></div>${wk}
+  <div class="card tw"><table><thead><tr><th>Nama</th><th>H = Hadir · S = Sakit · I = Izin · A = Alpa</th></tr></thead><tbody>${rows||'<tr><td colspan="2">Belum ada siswa.</td></tr>'}</tbody></table></div>
+  <button class="btn pri" data-act="saveAtt">Simpan absensi</button> <span class="hint">${esc(ui.msg)}</span>
+  <p class="hint">${S.att[key]?"Absensi tanggal ini sudah tersimpan, menyimpan lagi akan memperbarui.":"Belum ada absensi tersimpan untuk tanggal ini."}</p>`;
+}
+function vAttParent(){
+  const c=child(),mk=ui.recapMonth,o=monthStats(c.id,c.cls,mk);
+  const days=Object.keys(S.att).map(k=>k.split("|")).filter(([d,cl])=>cl===c.cls&&d.startsWith(mk)&&S.att[d+"|"+cl][c.id]).sort((a,b)=>b[0].localeCompare(a[0]));
+  const rows=days.map(([d,cl])=>{const v=S.att[d+"|"+cl][c.id];return `<tr><td>${fmtD(d)}</td><td><span class="tag ${v==="H"?"t-ok":v==="A"?"t-bad":v==="S"?"t-warn":"t-info"}">${STAT[v]}</span></td></tr>`}).join("");
+  return `<h2>Absensi ${esc(c.name)}</h2><div class="row"><label class="f">Bulan<input type="month" value="${mk}" data-ch="recapMonth"></label></div>
+  <div class="grid"><div class="card stat"><b>${o.H}</b><span>Hadir</span></div><div class="card stat"><b>${o.S}</b><span>Sakit</span></div><div class="card stat"><b>${o.I}</b><span>Izin</span></div><div class="card stat"><b>${o.A}</b><span>Alpa</span></div><div class="card stat"><b>${pct(o)}</b><span>Kehadiran</span></div></div>
+  <div class="card tw"><table><thead><tr><th>Tanggal</th><th>Status</th></tr></thead><tbody>${rows||'<tr><td colspan="2">Belum ada data bulan ini.</td></tr>'}</tbody></table></div>`;
+}
+
+function vSpp(){
+  if(sess.role==="wali"){
+    const c=child(),fee=S.fee[c.cls]||0,cm=TODAY.slice(0,7);
+    const cards=MONTHS.map(m=>{const p=(S.spp[c.id]||{})[m];const t=p?`<span class="tag t-ok">Lunas</span> <span class="hint">${fmtD(p)}</span>`:m<=cm?'<span class="tag t-bad">Belum bayar</span>':'<span class="tag t-mut">Belum jatuh tempo</span>';return `<tr><td>${fmtM(m)}</td><td>${rp(fee)}</td><td>${t}</td></tr>`}).join("");
+    const ar=arrears(c.id);
+    return `<h2>SPP ${esc(c.name)}</h2><div class="card stat"><b>${ar?rp(ar):"Tidak ada tunggakan"}</b><span>${ar?arrearMonths(c.id)+" bulan belum dibayar":"Semua SPP sampai bulan ini sudah lunas"}</span></div>
+    <div class="card tw"><table><thead><tr><th>Bulan</th><th>Tagihan</th><th>Status</th></tr></thead><tbody>${cards}</tbody></table></div><p class="hint">Pembayaran dilakukan di sekolah atau transfer, lalu dicatat oleh admin.</p>`;
+  }
+  if(!CLASSES.includes(ui.sppCls))ui.sppCls=CLASSES[0];
+  const cm=TODAY.slice(0,7),studs=S.students.filter(s=>s.cls===ui.sppCls);
+  const head=MONTHS.map(m=>`<th class="c">${MS[+m.slice(5)-1]}</th>`).join("");
+  const rows=studs.map(s=>{const ar=arrears(s.id);return `<tr><td>${esc(s.name)}</td>${MONTHS.map(m=>{const p=(S.spp[s.id]||{})[m];return `<td class="c"><button class="cell ${p?"paid":m<=cm?"due":""}" data-act="pay" data-s="${s.id}" data-m="${m}" title="${fmtM(m)}${p?" · lunas "+fmtD(p):""}">${p?"✓":m<=cm?"!":"·"}</button></td>`}).join("")}<td class="c">${ar?`<span class="tag t-bad">${rp(ar)}</span>`:'<span class="tag t-ok">Lunas</span>'}</td></tr>`}).join("");
+  return `<h2>Pembayaran SPP</h2><div class="row"><label class="f">Kelas<select data-ch="sppCls">${clsOpts(CLASSES,ui.sppCls)}</select></label>
+  <label class="f">SPP per bulan (Rp)<input type="number" min="0" step="10000" value="${S.fee[ui.sppCls]||0}" data-ch="fee"></label></div>
+  <p class="hint">Klik kotak bulan untuk menandai lunas (tanggal hari ini) atau membatalkan. ✓ lunas · ! belum bayar · · belum jatuh tempo.</p>
+  <div class="card tw"><table><thead><tr><th>Nama</th>${head}<th class="c">Tunggakan</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function vSch(){
+  const cls=myClasses();
+  if(!cls.includes(ui.schCls))ui.schCls=cls[0];
+  const edit=sess.role==="admin",sc=S.sched[ui.schCls];
+  const rows=PERIODS.map((p,i)=>`<tr><td><b>${i+1}</b> <span class="hint">${p}</span></td>${DAYS.map(d=>`<td>${edit?`<input data-sch="${d}|${i}" value="${esc(sc[d][i]||"")}">`:esc(sc[d][i]||"")}</td>`).join("")}</tr>`).join("");
+  return `<h2>Jadwal Pelajaran</h2>${cls.length>1?`<div class="row"><label class="f">Kelas<select data-ch="schCls">${clsOpts(cls,ui.schCls)}</select></label></div>`:`<p class="m">Kelas ${ui.schCls}</p>`}
+  ${edit?'<p class="hint">Ketik langsung pada kotak untuk mengubah, otomatis tersimpan.</p>':""}
+  <div class="card tw sched"><table><thead><tr><th>Jam</th>${DAYS.map(d=>`<th>${d}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function evList(list,del){
+  return list.map(e=>`<div class="ev"><div class="d">${evRange(e)}</div><div class="t">${esc(e.title)}</div><span class="tag ${EVT[e.type]||"t-mut"}">${esc(e.type)}</span>${del?`<button class="btn sm danger" data-act="delEv" data-id="${e.id}">Hapus</button>`:""}</div>`).join("");
+}
+function vCal(){
+  const edit=sess.role==="admin",list=S.events.slice().sort((a,b)=>a.date.localeCompare(b.date));
+  const groups={};list.forEach(e=>{(groups[e.date.slice(0,7)]=groups[e.date.slice(0,7)]||[]).push(e)});
+  const body=Object.keys(groups).sort().map(m=>`<div class="card"><h3 style="margin-top:0">${fmtM(m)}</h3>${evList(groups[m],edit)}</div>`).join("");
+  const form=edit?`<div class="card"><h3 style="margin-top:0">Tambah agenda</h3><form data-form="ev" class="row">
+  <label class="f">Tanggal mulai<input type="date" name="date" required></label><label class="f">Tanggal selesai (opsional)<input type="date" name="end"></label>
+  <label class="f">Judul<input name="title" required maxlength="80"></label><label class="f">Jenis<select name="type">${Object.keys(EVT).map(t=>`<option>${t}</option>`).join("")}</select></label>
+  <button class="btn pri" type="submit">Tambah</button></form></div>`:"";
+  return `<h2>Kalender Pendidikan 2026/2027</h2>${form}${body||'<p class="hint">Belum ada agenda.</p>'}`;
+}
+
+function vStu(){
+  const rows=S.students.slice().sort((a,b)=>a.cls.localeCompare(b.cls)||a.name.localeCompare(b.name)).map(s=>`<tr><td>${esc(s.name)}</td><td>${s.cls}</td><td><button class="btn sm danger" data-act="delStu" data-id="${s.id}">Hapus</button></td></tr>`).join("");
+  return `<h2>Data Siswa</h2><div class="card"><form data-form="stu" class="row"><label class="f">Nama lengkap<input name="name" required maxlength="60"></label>
+  <label class="f">Kelas<select name="cls">${clsOpts(CLASSES,"")}</select></label><button class="btn pri" type="submit">Tambah siswa</button></form>
+  <p class="hint">Wali murid masuk dengan mengetik nama lengkap dan kelas persis seperti di sini (huruf besar/kecil tidak berpengaruh).</p></div>
+  <div class="card tw"><table><thead><tr><th>Nama</th><th>Kelas</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function vTea(){
+  const rows=S.teachers.map(t=>`<tr><td>${esc(t.name)}</td><td>${esc(t.user)}</td><td>${t.classes.map(c=>"Kelas "+c).join(", ")||"–"}</td><td><button class="btn sm danger" data-act="delTea" data-id="${t.id}">Hapus</button></td></tr>`).join("");
+  return `<h2>Akun Guru</h2><div class="card"><form data-form="tea" class="row"><label class="f">Nama<input name="name" required maxlength="60"></label>
+  <label class="f">Username<input name="user" required maxlength="40" autocomplete="off"></label>
+  <label class="f">Password (min. 8 karakter)<input name="pass" type="text" minlength="8" required autocomplete="off"></label>
+  <fieldset style="border:0;padding:0;margin:0;display:flex;gap:10px;flex-wrap:wrap;align-items:end">${CLASSES.map(c=>`<label class="hint"><input type="checkbox" name="classes" value="${c}"> ${c}</label>`).join("")}</fieldset>
+  <button class="btn pri" type="submit">Tambah guru</button></form><p class="hint">Centang kelas yang diajar. Guru hanya bisa mengisi absensi kelas tersebut.</p></div>
+  <div class="card tw"><table><thead><tr><th>Nama</th><th>Username</th><th>Kelas</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="4">Belum ada guru.</td></tr>'}</tbody></table></div>`;
+}
+const VIEWS={home:vHome,att:vAtt,spp:vSpp,sch:vSch,cal:vCal,stu:vStu,tea:vTea};
+const ROLEL={admin:"Admin",guru:"Guru",wali:"Wali murid"};
+
+function render(){
+  const app=document.getElementById("app");
+  if(!sess){app.innerHTML=`<div class="top"><h1>Nusantara International Primary School<small>Sistem Informasi Sekolah</small></h1></div><main>${vLogin()}</main>`;return}
+  const who=sess.role==="admin"?"Admin":sess.role==="guru"?teacher().name:"Wali dari "+child().name;
+  const nav=navFor();if(!nav.some(n=>n[0]===ui.view))ui.view=nav[0][0];
+  app.innerHTML=`<div class="top"><h1>Nusantara International Primary School<small>${ROLEL[sess.role]}</small></h1><span class="who">${esc(who)}</span><button class="btn" data-act="logout">Keluar</button></div>
+  <nav>${nav.map(([k,l])=>`<button data-act="nav" data-v="${k}" class="${ui.view===k?"on":""}">${l}</button>`).join("")}</nav><main>${ui.flash?`<p class="err">${esc(ui.flash)}</p>`:""}${VIEWS[ui.view]()}</main>`;
+}
+
+/* ---------- events ---------- */
+async function act(fn){ui.flash="";try{await fn()}catch(err){ui.flash=err.message||"Gagal."}render()}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const a=b.dataset.act,v=b.dataset.v,d=b.dataset;
+  if(a==="lrole"){ui.loginRole=v;ui.err="";render()}
+  else if(a==="logout"){api("logout",{}).catch(()=>{});dropSession();ui.view="home";ui.draftKey="";ui.flash="";render()}
+  else if(a==="nav"){ui.view=v;ui.msg="";ui.flash="";render()}
+  else if(a==="amode"){ui.attMode=v;render()}
+  else if(a==="mark"){ui.draft[d.s]=v;ui.msg="";render()}
+  else if(a==="allH"){S.students.filter(s=>s.cls===ui.attCls).forEach(s=>ui.draft[s.id]="H");render()}
+  else if(a==="saveAtt")act(async()=>{await api("att",{date:ui.attDate,cls:ui.attCls,records:ui.draft});await refresh();ui.msg="Tersimpan."});
+  else if(a==="pay")act(async()=>{await api("pay",{sid:d.s,month:d.m});await refresh()});
+  else if(a==="delEv")act(async()=>{await api("event/delete",{id:d.id});await refresh()});
+  else if(a==="delStu"){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Yakin hapus?";return}
+    act(async()=>{await api("student/delete",{id:d.id});ui.draftKey="";await refresh()})}
+  else if(a==="delTea"){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Yakin hapus?";return}
+    act(async()=>{await api("teacher/delete",{id:d.id});await refresh()})}
+});
+document.addEventListener("change",e=>{
+  const t=e.target,k=t.dataset.ch;if(!k)return;
+  if(k==="fee")return void act(async()=>{await api("fee",{cls:ui.sppCls,fee:Math.max(0,+t.value||0)});await refresh()});
+  if(k==="attDate"){if(t.value&&t.value<=TODAY){ui.attDate=t.value;ui.msg=""}}
+  else if(k==="recapMonth"){if(t.value)ui.recapMonth=t.value}
+  else{ui[k]=t.value;ui.draftKey=""}
+  render();
+});
+const timers={};
+document.addEventListener("input",e=>{
+  const t=e.target;if(!t.dataset.sch)return;
+  const [d,i]=t.dataset.sch.split("|"),cls=ui.schCls,k=cls+d+i;
+  S.sched[cls][d][+i]=t.value;
+  clearTimeout(timers[k]);
+  timers[k]=setTimeout(()=>api("sched",{cls,day:d,idx:+i,value:t.value}).catch(err=>{ui.flash=err.message;render()}),500);
+});
+document.addEventListener("submit",e=>{
+  const f=e.target,k=f.dataset.form;if(!k)return;e.preventDefault();
+  const fd=Object.fromEntries(new FormData(f));
+  if(k==="login"){
+    (async()=>{
+      try{
+        const body=ui.loginRole==="wali"?{role:"wali",name:fd.name,cls:fd.cls}:{role:ui.loginRole,user:fd.user,pass:fd.pass};
+        const r=await api("login",body);token=r.token;try{sessionStorage.setItem("nips_tok",token)}catch(x){}
+        await refresh();
+        ui.err="";ui.view="home";ui.draftKey="";ui.attCls="";ui.schCls="";ui.flash="";
+      }catch(err){ui.err=err.message;dropSession()}
+      render();
+    })();
+  }else if(k==="ev")act(async()=>{await api("event",{date:fd.date,end:fd.end,title:fd.title,type:fd.type});f.reset();await refresh()});
+  else if(k==="stu")act(async()=>{await api("student",{name:fd.name,cls:fd.cls});f.reset();await refresh()});
+  else if(k==="tea")act(async()=>{await api("teacher",{name:fd.name,user:fd.user,pass:fd.pass,classes:new FormData(f).getAll("classes")});f.reset();await refresh()});
+});
+(async()=>{
+  try{CLASSES=(await api("classes")).classes}catch(e){}
+  if(token){try{await refresh()}catch(e){dropSession()}}
+  render();
+})();
+</script>
+</body>
+</html>
