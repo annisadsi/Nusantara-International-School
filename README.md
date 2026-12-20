@@ -1,45 +1,53 @@
-# Aplikasi Nusantara International Primary School
+# Nusantara International Primary School: Portal Sekolah
 
-Aplikasi web untuk admin, guru, dan wali murid: absensi dan rekap, SPP, jadwal pelajaran, kalender pendidikan.
-Tanpa library tambahan. Data disimpan di satu file database (`data/sekolah.db`).
+Prototipe aplikasi web untuk sekolah dasar dengan tiga peran (admin, guru, wali murid): absensi dan rekap kehadiran, pembayaran SPP, jadwal pelajaran, dan kalender pendidikan. Dibuat sebagai tugas mata kuliah **[isi nama mata kuliah]** dengan bantuan AI.
 
-## Menjalankan di komputer sendiri
+- **Pengembang:** [isi nama] ([isi NIM])
+- **Dosen pengampu:** [isi nama dosen]
+- **Demo online:** [isi alamat GitHub Pages, contoh: https://namaakun.github.io/nama-repository/]
 
-1. Pasang Node.js versi 22.13 atau lebih baru (https://nodejs.org).
-2. Buka terminal di folder ini, lalu jalankan:
+> Nama sekolah, nama guru, nama siswa, dan semua data dalam aplikasi adalah **data fiktif** untuk keperluan tugas. Tidak ada data pribadi.
 
-   Mac/Linux:  `ADMIN_PASSWORD=GantiIni123 node server.js`
-   Windows (PowerShell):  `$env:ADMIN_PASSWORD="GantiIni123"; node server.js`
+## Akun untuk mencoba
 
-3. Buka http://localhost:3000 di browser.
-4. Masuk sebagai Admin (username `admin`, password sesuai ADMIN_PASSWORD).
-   Jika ADMIN_PASSWORD tidak diisi, password acak dibuat dan ditampilkan di terminal saat pertama kali jalan.
+| Peran | Cara masuk |
+|---|---|
+| Admin | Username `admin`, password `admin123` |
+| Guru kelas 1A | Username `guru1`, password `guru123` |
+| Guru kelas 2A | Username `guru2`, password `guru123` |
+| Guru kelas 3A | Username `guru3`, password `guru123` |
+| Wali murid | Pilih tab **Wali Murid**, lalu ketik nama lengkap anak dan kelasnya (tanpa password). Contoh: `Aisyah Putri Rahma`, kelas `1A` |
 
-Ingin mencoba dengan beberapa data contoh? Tambahkan `DEMO=1` di depan perintah (hanya terisi bila database masih kosong).
+## Fitur
 
-## Mengisi data (lewat tampilan Admin)
+| Menu | Keterangan | Admin | Guru | Wali murid |
+|---|---|---|---|---|
+| Beranda (Anak Saya untuk wali) | Ringkasan kehadiran dan kondisi hari ini | Ya | Ya | Ya |
+| Absensi | Input kehadiran harian per kelas (hadir, sakit, izin, alpa) dan rekap bulanan | Ya | Ya (kelasnya) | Lihat kehadiran anak |
+| SPP | Pembayaran SPP per bulan per siswa | Ya | Tidak | Lihat tagihan anak |
+| Jadwal | Jadwal pelajaran per kelas | Ya (ubah) | Lihat | Lihat |
+| Kalender | Kalender pendidikan (libur, ujian, kegiatan, rapat) | Ya (ubah) | Lihat | Lihat |
+| Siswa | Tambah dan hapus data siswa | Ya | Tidak | Tidak |
 
-1. Tab **Siswa**: tambah siswa dan kelasnya.
-2. Tab **Guru**: buat akun guru dan centang kelas yang diajar.
-3. Tab **SPP**: atur nominal SPP tiap kelas, lalu tandai pembayaran.
-4. Tab **Jadwal** dan **Kalender**: isi jadwal dan agenda.
-5. Wali murid masuk dengan mengetik nama lengkap anak dan memilih kelas (huruf besar/kecil tidak berpengaruh).
-   Tiap wali hanya menerima data anak itu dari server, bukan data siswa lain.
+Aplikasi juga punya tampilan responsif untuk HP dan mode gelap otomatis mengikuti pengaturan perangkat.
 
-Daftar kelas bawaan: 1A sampai 6A. Ubah dengan variabel `CLASSES`, misalnya `CLASSES=1A,1B,2A`.
-Bulan SPP tertulis tetap Juli 2026 sampai Juni 2027 (konstanta `MONTHS` di `public/index.html`). Ubah tiap tahun ajaran.
+## Cara menjalankan
 
-## Memasang agar bisa diakses wali murid
+1. Buka alamat demo online di atas, atau
+2. Unduh repository ini, lalu buka file `index.html` di browser. Tidak perlu instalasi.
 
-Aplikasi harus berjalan di server yang menyala terus dan memakai HTTPS. Pilihan umum: VPS kecil, atau layanan seperti Railway atau Render.
-Yang wajib diperhatikan:
-- Perintah start: `node server.js`.
-- Sediakan **penyimpanan permanen** (persistent disk/volume) dan arahkan `DATA_DIR` ke sana, kalau tidak data hilang saat server restart.
-- Isi `ADMIN_PASSWORD` dengan password yang kuat. Jika layanan memakai proxy, isi `TRUST_PROXY=1`.
-- Cadangkan folder `data/` secara rutin (salin file `sekolah.db`).
+## Teknologi
 
-## Catatan keamanan
+HTML, CSS, dan JavaScript dalam satu file (`index.html`). Data disimpan di `localStorage` browser. Dibuat dengan bantuan AI.
 
-- Login wali hanya nama lengkap + kelas, sesuai permintaan. Nama anak bisa ditebak oleh orang yang mengenalnya, jadi data absensi dan SPP anak itu bisa dilihat. Server membatasi 10 percobaan gagal per 15 menit per alamat IP, tetapi itu tidak menutup risiko ini. Pertimbangkan menambah PIN dari sekolah.
-- Sesi disimpan di memori server, jadi semua orang harus masuk lagi setelah server restart.
-- Aplikasi ini belum diuji oleh pihak lain. Sebelum dipakai untuk data siswa sungguhan, sebaiknya diperiksa oleh orang yang paham keamanan web.
+## Batasan versi ini
+
+- Data tersimpan di browser perangkat yang dipakai, jadi tidak sama di perangkat lain dan bisa hilang kalau data situs dihapus (ada tombol reset ke data contoh).
+- Password belum dienkripsi, dan login wali murid hanya memakai nama anak, sehingga belum aman untuk dipakai sungguhan.
+- Ini prototipe untuk demonstrasi, belum terhubung ke database atau sistem pembayaran.
+
+## Rencana pengembangan
+
+- Database online dan login yang aman.
+- Notifikasi tagihan SPP dan pengumuman sekolah.
+- Cetak rapor dan laporan.
